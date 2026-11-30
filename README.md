@@ -1,12 +1,13 @@
 # Goonwall
 
 A video player for Windows. Point it at a folder and every video in it — and
-in every subfolder — becomes one playlist. Or skip the folder: search seven
+in every subfolder — becomes one playlist. Or skip the folder: search eight
 adult sites from inside Goonwall, or paste a link from almost any other, and
 their videos play straight from the site, nothing downloaded. Folders and
 sites mix in one playlist. You can play up to nine at once in a grid, cap how
 long each one plays, shuffle without repeats, save playlists that pick up
-where they stopped, and run a timed session in fullscreen.
+where they stopped, and run a timed session — in fullscreen, or with videos
+turning up over whatever else you're doing.
 
 The decoders come with it, so there's nothing else to install and no codec
 pack to hunt down.
@@ -24,7 +25,7 @@ Goonwall comes in three pieces. Only the first one is required.
 |---|---|---|
 | **`Goonwall.exe`** | The player itself — folders, websites, the grid, everything this page describes. | **Yes.** On its own it does everything except the browser button. |
 | **`GoonwallHost.exe`** | A small helper that your browser starts when you click **Add to Goonwall**. It drops the page's address where Goonwall picks it up — which is why that works even while Goonwall is closed. You never start it yourself and it has no window. | Only for the browser plugin. Keep it **in the same folder as `Goonwall.exe`**, that's where Goonwall looks for it. |
-| **The browser plugin** (`Goonwall-extension.zip`, or the `extension` folder) | A Chrome/Edge extension that puts a **GW** button on the seven searchable sites and **Add to Goonwall** in the right-click menu everywhere, so you can send a page over instead of copying its address. See [From the browser](#from-the-browser). | Optional. It doesn't install itself — see [How to install the plugin](#how-to-install-the-plugin). |
+| **The browser plugin** (`Goonwall-extension.zip`, or the `extension` folder) | A Chrome/Edge extension that puts a **GW** button on the eight searchable sites and **Add to Goonwall** in the right-click menu everywhere, so you can send a page over instead of copying its address. See [From the browser](#from-the-browser). | Optional. It doesn't install itself — see [How to install the plugin](#how-to-install-the-plugin). |
 
 So: just want to play your folders or search a site? `Goonwall.exe` is
 enough. Want to hand pages over from the browser? Put all three in one folder
@@ -113,12 +114,13 @@ and Goonwall plays a site's listing the same way it plays a folder.
 
 There are two ways in, and the two buttons at the top pick between them:
 **Search sites** asks the sites Goonwall can search by itself, **Paste a
-link** plays an address you bring from anywhere else. Seven sites have a
+link** plays an address you bring from anywhere else. Eight sites have a
 search of their own, and the dialog fills itself from what they offer:
 
 | Site | Besides a search | Order by |
 |---|---|---|
 | **hypnotube** | `channel:<name>` | newest, popular, top rated, longest, discussed |
+| **pmvhaven** | — search covers titles, tags and creators | newest |
 | **pornhub** | `channel:<name>` | newest, popular, top rated, longest, hottest |
 | **youporn** | `tag:<name>`, `channel:<name>` | newest, popular, top rated, longest, favourited |
 | **redtube** | `channel:<name>` | newest, popular, longest, favourited |
@@ -135,7 +137,7 @@ search of their own, and the dialog fills itself from what they offer:
 | 1 | **The sites** | Tick one, several, or all of them with **All**. The same search then goes to every ticked site, and each site gets its own heading in the playlist. |
 | 2 | **Find** | What to look for. Leave it empty to browse the whole site, or use one of the prefixes from the table above to browse a channel, a tag or a category instead. A prefix only works on the sites that have it, and with several ticked the hint says which those are. |
 | 3 | **Order by** | Whatever the ticked sites offer between them, as listed above. A site that doesn't have the one you picked uses **newest**, and the hint says which sites those are. The ordering also doesn't always reach a search: on youporn, xhamster, xvideos and xnxx it applies to browsing and to a tag, category or channel, while a search comes back in the site's own order. On redtube only newest and longest reach a search. |
-| 4 | **Fetch** | How many listing pages to read **per site** — twenty to fifty videos each, depending on the site. The hint adds it up, which is worth a glance before you fetch five pages of all seven. |
+| 4 | **Fetch** | How many listing pages to read **per site** — twenty to fifty videos each, depending on the site. The hint adds it up, which is worth a glance before you fetch five pages of all eight. |
 
 The line under the form is the hint. With one site ticked it's that site's
 own, saying what its Find box takes and which words it turns down. With
@@ -205,7 +207,7 @@ marked are already there.
 
 | | |
 |---|---|
-| **The button** | On the seven sites Goonwall can search, a round **GW** button sits in the bottom right corner of the page. One click adds the page you're on. It stays faint until you point at it, and it gets out of the way while a video is fullscreen. |
+| **The button** | On the eight sites Goonwall can search, a round **GW** button sits in the bottom right corner of the page. One click adds the page you're on. It stays faint until you point at it, and it gets out of the way while a video is fullscreen. |
 | **The right-click** | **Add to Goonwall** is in the context menu on *every* site — on a page, a video or a link. On a link it adds what the link points at. This is your way into the hundreds of sites that have no button. |
 
 ![The GW button in the bottom right corner of a video page](screenshots/browser-button.png)
@@ -379,7 +381,7 @@ video plays from your disk, even once the page is gone, and the row says
 - **Not every site can be saved.** Some only send their videos in hundreds of
   small pieces, which can't be put back together into one file here; then
   Goonwall says so and keeps streaming it. As of this version hypnotube,
-  pornhub and xvideos save; redtube, xhamster and youporn don't.
+  pmvhaven, pornhub and xvideos save; redtube, xhamster and youporn don't.
 - Exports don't include the copies or where they are, and Goonwall stops a
   download in progress when you quit.
 
@@ -493,8 +495,9 @@ The **Options** button in the header holds what you set once and then leave:
 | **Send anonymous usage statistics** | Off unless you said yes when Goonwall asked. See [Usage statistics](#usage-statistics). |
 | **Offline folder…** | Where favorites saved offline go. Copies already made stay where they are. |
 | **Check for updates** | Asks right away whether there's a newer version, and says so either way. |
-| **Send error report…** | Tells the developer what went wrong. See [Error reports](#error-reports). |
+| **Send feedback…** | Tells the developer about a problem, asks a question or shares an idea. See [Feedback](#feedback). |
 | **Support Goonwall on Ko-fi ↗** | Opens [ko-fi.com/vulturif](https://ko-fi.com/vulturif) in your browser. See [Support](#support). |
+| **Support Goonwall on Throne ↗** | Opens [throne.com/vulturif](https://throne.com/vulturif) in your browser. See [Support](#support). |
 
 All of them are remembered.
 
@@ -531,16 +534,18 @@ start**; **Options → Check for updates** still works when you want it.
 ![The session dialog](screenshots/session.png)
 
 A session is a playlist, the settings to play it with and how long, decided
-once: **Session…** (`Ctrl+T`) and **Start**, and it plays fullscreen until
-the time is up.
+once: **Session…** (`Ctrl+T`) and **Start**. **In the window** plays it
+fullscreen until the time is up; **Across the screen** is
+[Distract me](#distract-me), below.
 
 | # | | |
 |---|---|---|
-| 1 | **Playlist** | The one that's loaded now, or one of your [saved playlists](#saved-playlists). A saved one is scanned afresh first, the same as loading it; the time only starts counting once the first video shows. |
-| 2 | **Videos** | How many play at once, like **GRID**. |
-| 3 | **Max play time** | Like **MAX** — `full` plays each video whole. |
-| 4 | **Duration** | From 1 minute to 12 hours. |
-| 5 | **Shuffle · Endless · Favorites only · Unseen only** | The same four switches as in the bar. Without **Endless**, a playlist that runs out before the time does simply stops. |
+| 1 | **In the window · Across the screen** | Fullscreen in Goonwall, or videos turning up over everything else. |
+| 2 | **Playlist** | The one that's loaded now, or one of your [saved playlists](#saved-playlists). A saved one is scanned afresh first, the same as loading it; the time only starts counting once the first video shows. |
+| 3 | **Videos** | How many play at once, like **GRID**. |
+| 4 | **Max play time** | Like **MAX** — `full` plays each video whole. |
+| 5 | **Duration** | From 1 minute to 12 hours. |
+| 6 | **Shuffle · Endless · Favorites only · Unseen only** | The same four switches as in the bar. Without **Endless**, a playlist that runs out before the time does simply stops. |
 
 Every video on screen starts over with a video of its own, playing. When the
 time is up, everything pauses and the window comes back. It ends sooner with
@@ -551,6 +556,44 @@ However it ends, your own shuffle, endless, grid and the rest are back as
 they were, and the playlist you played stays loaded. The volume and mute are
 never touched: they're yours either way. The dialog remembers the last
 session you set up, so the next one is a click.
+
+### Distract me
+
+![The session dialog, across the screen](screenshots/distract.png)
+
+Pick **Across the screen** and Goonwall gets out of the way: the window
+hides, an icon waits in the tray, and from then on videos turn up by
+themselves over whatever else is on screen — a browser, a document, the
+desktop. Each one is a [pop-out](#several-videos-at-once) that appears once
+its video is playing, lands somewhere free if there's room left, plays its
+**Max play time** (or the whole video, with `full`) and closes again by
+itself. It never takes the keyboard from the program you're typing in.
+
+| # | | |
+|---|---|---|
+| 1 | **At most at once** | 1 to 99. A few to be sidetracked now and then, dozens to bury the screen. Many at once is a lot of decoding: if your PC can't keep up, they'll stutter. |
+| 2 | **Every** | About how long between two — never exactly, or it would feel like an alarm clock. While the most are up, none comes until one goes. |
+| 3 | **Bursts** | **Off**: one at a time. **Sometimes** or **Often**: now and then several at once, up to the most, one after another in quick succession. |
+| 4 | **Sound** | **Newest heard** (when it goes, the one before it takes over), **Silent**, or **All heard**. Your own volume and mute aren't changed. |
+| 5 | **Monitors** | Which ones they may turn up on, with more than one monitor. All of them ticked includes one you plug in later. |
+
+The pop-outs work like any other: drag one to move it, drag its edge to
+resize it, double-click for fullscreen, the ✕ to close it, `H` to lock its
+video so it plays on. The video that was playing in the window waits there,
+paused. **Shuffle**, **Endless** and the rest apply as in a session; the
+grid isn't used.
+
+Right-click the tray icon to steer it: **One now**, **Flood now** (as many
+as there's room for), **Pause** / **Resume** — nothing new turns up, the
+ones on screen and the clock stop — **Sound**, **15 more minutes** and
+**Stop**. A plain click on the icon stops it too. When the time is up, when
+you stop it, or when there's nothing left to play, the pop-outs close and
+the window comes back, with your own settings. The [panic key](#panic-key)
+ends it and hides everything at once.
+
+> Pop-outs stay on top of other windows. A game in exclusive fullscreen may
+> drop to the desktop when one appears; run games in borderless or windowed
+> mode while it's on.
 
 ---
 
@@ -638,7 +681,7 @@ plugin.
 A card called **Add to Goonwall** appears in the list. That's it, there's
 nothing to configure.
 
-Its **Site access** names the seven sites and nothing else. That's where the
+Its **Site access** names the eight sites and nothing else. That's where the
 button gets drawn, and it's the only reason the plugin needs to be allowed
 anywhere at all — more on that below.
 
@@ -646,7 +689,7 @@ anywhere at all — more on that below.
 
 ### Checking that it worked
 
-Open one of the seven sites and click the round button in the bottom right —
+Open one of the eight sites and click the round button in the bottom right —
 or right-click any page at all and pick **Add to Goonwall**. Either way a
 small note shows up in the top right corner for a moment:
 
@@ -668,9 +711,9 @@ browser, and Goonwall keeps working as before.
 
 ### What it can and can't do
 
-- **It's allowed on seven sites, and only because of the button.** Drawing
+- **It's allowed on eight sites, and only because of the button.** Drawing
   something on a page means running there, and running there is a permission
-  — so it names those seven and no others. On every other site on the web it
+  — so it names those eight and no others. On every other site on the web it
   can do nothing at all until you right-click, and what it may do then lasts
   for that one click, in that one tab.
 - **It only ever sends an address**, the one the browser was already showing.
@@ -742,7 +785,7 @@ question to vulturif.com about the latest version number. The site sees your
 IP address and which version you're running, and nothing else — not a folder,
 not a video. Turn off **Options → Look for updates at start** and it makes
 none at all — unless you said yes to usage statistics, below, or send an
-[error report](#error-reports).
+[feedback](#feedback).
 
 ### Usage statistics
 
@@ -753,7 +796,7 @@ time, and turning it off throws away whatever wasn't sent yet.
 
 With it on, every few minutes and when you quit, Goonwall sends
 **vulturif.com** a few counts: how often each feature was used — the grid
-size, fullscreen, shuffle, a favorite kept, a video ignored, a session started, the Ko-fi link clicked — how many
+size, fullscreen, shuffle, a favorite kept, a video ignored, a session or Distract me started, a support link clicked — how many
 minutes something was playing, and how often each website did or didn't hand
 over a video. Plus the Goonwall version and "Windows 10" or "Windows 11".
 The site adds them up per day and keeps nothing else, not even the address
@@ -783,21 +826,23 @@ rather than off your disk. Nothing is sent about you, your folders, or what
 else is in your playlist, and nothing is downloaded or kept unless you save a
 favorite offline.
 
-### Error reports
+### Feedback
 
-When something goes wrong, **Options → Send error report…** lets you tell the
-developer about it. You write what happened, and can add an email address or
-Discord name if you'd like an answer. Nothing is sent until you press
-**Send**.
+**Options → Send feedback…** lets you tell the developer about a
+**Problem**, ask a **Question** or share an **Idea**. You write it in your
+own words, and can add an email address or Discord name if you'd like an
+answer — for a question, that is how the answer reaches you. Nothing is sent
+until you press **Send**.
 
-Goonwall also offers the last few errors it ran into since it started, as
-technical details. The dialog shows that text in full before anything goes,
+For a problem, Goonwall also offers the last few errors it ran into since it
+started, as technical details; a question or an idea never carries them. The dialog shows that text in full before anything goes,
 with your user folder already replaced by `~`. An error can still mention a
 video or a folder, though — untick **Include technical details** and only
 your own words are sent. Those errors are only ever kept in memory and are
 gone when Goonwall quits.
 
-A report always carries the Goonwall version and "Windows 10" or "Windows
+Feedback always carries whether it is a problem, a question or an idea, the
+Goonwall version and "Windows 10" or "Windows
 11". vulturif.com keeps the report itself and nothing about where it came
 from.
 
@@ -818,7 +863,7 @@ picker — that's the file dialog, not Goonwall.
 | **A folder is missing after a restart** | Its drive wasn't connected at start. Plug it in and open the folder again. |
 | **"1 source did not answer"** | One of the folders or websites that were loaded together couldn't be read — the rest of the playlist is fine. Hover the video count in the top right to see which one it was and what it said. |
 | **A website source finds nothing** | Try it with the search box empty. If that works, your search had no results; if it doesn't, the site is unreachable or has changed. |
-| **A search finds nothing on one site but plenty on another** | Some sites turn words down outright instead of answering with what they have — "hypno" is one that every site here except hypnotube refuses. Browse a shelf, a tag, a category or a channel instead. |
+| **A search finds nothing on one site but plenty on another** | Some sites turn words down outright instead of answering with what they have — "hypno" is one that most sites here refuse, hypnotube and pmvhaven being the exceptions. Browse a shelf, a tag, a category or a channel instead. |
 | **A link isn't accepted** | Not every site is known, and a listing or search page usually isn't — use the page of a video, channel, user or playlist. |
 | **"no stream here carries both picture and sound"** | That site offers them separately, and Goonwall plays one stream at a time. Nothing to be done from here. |
 | **A linked video is listed but stays black** | Every version the site offers was refused. Try the page in a browser: if it won't play there either, there's nothing to be done from here. |
@@ -828,11 +873,13 @@ picker — that's the file dialog, not Goonwall.
 | **A page added from the browser isn't in the playlist** | It gets added when Goonwall next looks, which is at startup and whenever you switch back to its window. Click the window once. A page you added several times is only added once. |
 | **The window opens off-screen** | It only restores onto a monitor that still exists, but if it's ever stuck, delete `%APPDATA%\Goonwall\settings.dat`. |
 | **The panic key does nothing while another program is in front** | Another program holds that key, and Goonwall said so when it started. Pick a different one under **Options → Panic key**. |
-| **Goonwall vanished** | The panic key hid it. Press it again, or click the Goonwall icon in the tray. |
+| **Goonwall vanished** | The panic key hid it, or [Distract me](#distract-me) is running. Either way, click the Goonwall icon in the tray; for the panic key, pressing it again works too. |
+| **Distract me: a game dropped to the desktop** | Pop-outs stay on top, and a game in exclusive fullscreen gives way to them. Switch the game to borderless or windowed. |
+| **Distract me: pop-outs stutter** | Too many at once for your PC. Lower **At most at once**. |
 | **The length filter shows videos of the wrong length** | It keeps videos whose length isn't known yet — hover it to see how many. **Options → Length filter hides unknown lengths** hides them. |
 | **"…is only streamed in pieces (HLS)"** | That site's videos can't be saved offline. It still plays from the site. |
 | **An update failed** | Nothing was replaced — the version you have keeps working, and it asks again next start. If it keeps failing, download the new `Goonwall.exe` and `GoonwallHost.exe` from [vulturif.com](https://vulturif.com/p/goonwall/) and put them over the old ones. |
-| **Something else broke** | **Options → Send error report…** — see [Error reports](#error-reports). |
+| **Something else broke** | **Options → Send feedback…** with **Problem** — see [Feedback](#feedback). |
 | **Everything should start over** | Delete `%APPDATA%\Goonwall`. |
 
 ---
@@ -840,9 +887,11 @@ picker — that's the file dialog, not Goonwall.
 ## Support
 
 Goonwall is free, with no ads and no account. If it has been good to you, a
-coffee is always appreciated: [ko-fi.com/vulturif](https://ko-fi.com/vulturif).
+tip is always appreciated, on [ko-fi.com/vulturif](https://ko-fi.com/vulturif)
+or [throne.com/vulturif](https://throne.com/vulturif).
 
-It's also under **Options → Support Goonwall on Ko-fi**, and a line in the
-update question links to it. Goonwall never asks on its own, and clicking it
-only opens the page in your browser — with usage statistics on, that the link
-was clicked is counted, nothing about what happens on Ko-fi.
+They're also under **Options → Support Goonwall on Ko-fi** and **→ Support
+Goonwall on Throne**, and a line in the update question links to both. Goonwall
+never asks on its own, and clicking a link only opens the page in your browser
+— with usage statistics on, that a support link was clicked is counted,
+nothing about what happens there.
