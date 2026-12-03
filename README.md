@@ -546,11 +546,14 @@ fullscreen until the time is up; **Across the screen** is
 | 4 | **Max play time** | Like **MAX** — `full` plays each video whole. |
 | 5 | **Duration** | From 1 minute to 12 hours. |
 | 6 | **Shuffle · Endless · Favorites only · Unseen only** | The same four switches as in the bar. Without **Endless**, a playlist that runs out before the time does simply stops. |
+| 7 | **Strict** | Commit to it: `Esc`, `F` and the fullscreen button no longer leave fullscreen, so only the [panic key](#panic-key) — or the time running out — ends it. |
 
 Every video on screen starts over with a video of its own, playing. When the
 time is up, everything pauses and the window comes back. It ends sooner with
 the [panic key](#panic-key), or when you leave fullscreen yourself (`Esc` or
-`F`) — then it keeps playing, without the timer.
+`F`) — then it keeps playing, without the timer. A **Strict** session can't
+be left that way; if a monitor is unplugged under it, it goes straight back
+to fullscreen on the one the window is on.
 
 However it ends, your own shuffle, endless, grid and the rest are back as
 they were, and the playlist you played stays loaded. The volume and mute are
@@ -576,6 +579,7 @@ itself. It never takes the keyboard from the program you're typing in.
 | 3 | **Bursts** | **Off**: one at a time. **Sometimes** or **Often**: now and then several at once, up to the most, one after another in quick succession. |
 | 4 | **Sound** | **Newest heard** (when it goes, the one before it takes over), **Silent**, or **All heard**. Your own volume and mute aren't changed. |
 | 5 | **Monitors** | Which ones they may turn up on, with more than one monitor. All of them ticked includes one you plug in later. |
+| 6 | **Strict** | Commit to it: the tray icon no longer stops it and the pop-outs lose their ✕, so only the [panic key](#panic-key) — or the time running out — gets you out before it's done. |
 
 The pop-outs work like any other: drag one to move it, drag its edge to
 resize it, double-click for fullscreen, the ✕ to close it, `H` to lock its
@@ -590,6 +594,11 @@ ones on screen and the clock stop — **Sound**, **15 more minutes** and
 you stop it, or when there's nothing left to play, the pop-outs close and
 the window comes back, with your own settings. The [panic key](#panic-key)
 ends it and hides everything at once.
+
+With **Strict** ticked you hand that control over for the chosen time: the
+tray icon's **Stop** and plain click are gone and the pop-outs have no ✕, so
+the session runs until the clock is up. Only the [panic key](#panic-key)
+still ends it early — set one you can count on before you start.
 
 > Pop-outs stay on top of other windows. A game in exclusive fullscreen may
 > drop to the desktop when one appears; run games in borderless or windowed
@@ -609,6 +618,10 @@ Under **Options → Panic key** you can pick **Pause**, **Scroll Lock** or
 **Ctrl+Alt+H** instead. If another program already uses the key, Goonwall
 says so; the key then only works while Goonwall is the window in front. The
 mute from a panic is never remembered, so the next start isn't silent.
+
+**None** turns the panic key off altogether, in and out of Goonwall. A
+[session](#sessions) can then not be **Strict** — the panic key is the only
+way out of one — and leaving fullscreen or the tray icon ends it as usual.
 
 ---
 
@@ -873,7 +886,7 @@ picker — that's the file dialog, not Goonwall.
 | **A page added from the browser isn't in the playlist** | It gets added when Goonwall next looks, which is at startup and whenever you switch back to its window. Click the window once. A page you added several times is only added once. |
 | **The window opens off-screen** | It only restores onto a monitor that still exists, but if it's ever stuck, delete `%APPDATA%\Goonwall\settings.dat`. |
 | **The panic key does nothing while another program is in front** | Another program holds that key, and Goonwall said so when it started. Pick a different one under **Options → Panic key**. |
-| **Goonwall vanished** | The panic key hid it, or [Distract me](#distract-me) is running. Either way, click the Goonwall icon in the tray; for the panic key, pressing it again works too. |
+| **Goonwall vanished** | The panic key hid it, or [Distract me](#distract-me) is running. Either way, click the Goonwall icon in the tray; for the panic key, pressing it again works too. A **Strict** Distract me ignores the tray icon — use the panic key, or wait for the time to run out. |
 | **Distract me: a game dropped to the desktop** | Pop-outs stay on top, and a game in exclusive fullscreen gives way to them. Switch the game to borderless or windowed. |
 | **Distract me: pop-outs stutter** | Too many at once for your PC. Lower **At most at once**. |
 | **The length filter shows videos of the wrong length** | It keeps videos whose length isn't known yet — hover it to see how many. **Options → Length filter hides unknown lengths** hides them. |
