@@ -159,6 +159,12 @@ You can also **drag a link straight onto the window**, out of the address bar
 or off a page, which adds it without opening the dialog at all. A folder and
 a link in the same drag works too.
 
+**Drop onto a tile** to play it there right away: drag a video file, a link,
+or a row from the playlist onto any tile and it starts in that one. Drop a
+folder onto a tile and its first video plays there while the rest join the
+playlist. A tile gets a green edge while you hover, so you can see where it
+will land; a locked tile won't take one.
+
 Both ways end with the same two buttons:
 
 | | |
